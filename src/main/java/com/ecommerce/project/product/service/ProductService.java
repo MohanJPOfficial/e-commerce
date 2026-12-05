@@ -36,6 +36,31 @@ public class ProductService {
         return productMapper.toDto(savedProduct);
     }
 
+    public ProductDto updateProduct(CreateProductDto updateProductDto, long productId) {
+
+        ProductEntity productEntity = productRepository.findById(productId)
+                .orElseThrow(() -> new ResourceNotFoundException("Product", "productId", productId));
+
+        productEntity.setProductName(updateProductDto.getProductName());
+        productEntity.setDescription(updateProductDto.getDescription());
+        productEntity.setPrice(updateProductDto.getPrice());
+        productEntity.setDiscount(updateProductDto.getDiscount());
+        productEntity.setImageUrl(updateProductDto.getImageUrl());
+        productEntity.setQuantity(updateProductDto.getQuantity());
+
+        var savedProduct = productRepository.save(productEntity);
+        return productMapper.toDto(savedProduct);
+    }
+
+    public ProductDto deleteProduct(long productId) {
+
+        ProductEntity productEntity = productRepository.findById(productId)
+                .orElseThrow(() -> new ResourceNotFoundException("Product", "productId", productId));
+
+        productRepository.delete(productEntity);
+        return productMapper.toDto(productEntity);
+    }
+
     public ProductResponseDto getAllProducts(
             int pageNumber, int pageSize, String sortBy, String sortOrder
     ) {

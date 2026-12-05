@@ -28,6 +28,24 @@ public class ProductController {
         return ResponseEntity.status(HttpStatus.CREATED).body(savedProduct);
     }
 
+    @PutMapping("/admin/products/{productId}")
+    public ResponseEntity<ProductDto> updateProduct(
+            @Valid @RequestBody CreateProductDto updateProductDto,
+            @PathVariable Long productId
+    ) {
+        ProductDto savedProduct = productService.updateProduct(updateProductDto, productId);
+
+        return ResponseEntity.status(HttpStatus.OK).body(savedProduct);
+    }
+
+    @DeleteMapping("/admin/products/{productId}")
+    public ResponseEntity<ProductDto> deleteProduct(
+            @PathVariable Long productId
+    ) {
+        ProductDto deletedProduct = productService.deleteProduct(productId);
+        return ResponseEntity.status(HttpStatus.OK).body(deletedProduct);
+    }
+
     @GetMapping("/public/products")
     public ResponseEntity<ProductResponseDto> getAllProducts(
             @RequestParam(name = "pageNumber", defaultValue = AppConstants.DEFAULT_PAGE_NUMBER, required = false) Integer pageNumber,
