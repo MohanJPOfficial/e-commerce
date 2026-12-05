@@ -6,10 +6,13 @@ import com.ecommerce.project.common.exceptions.ResourceNotFoundException;
 import com.ecommerce.project.product.dto.CreateProductDto;
 import com.ecommerce.project.product.dto.ProductDto;
 import com.ecommerce.project.product.dto.ProductResponseDto;
+import com.ecommerce.project.product.entity.ProductEntity;
 import com.ecommerce.project.product.mapper.ProductMapper;
 import com.ecommerce.project.product.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
@@ -36,25 +39,9 @@ public class ProductService {
     public ProductResponseDto getAllProducts(
             int pageNumber, int pageSize, String sortBy, String sortOrder
     ) {
-        Sort sort = sortOrder.equalsIgnoreCase("asc")
-                ? Sort.by(sortBy).ascending()
-                : Sort.by(sortBy).descending();
-
-        var pageable = PageRequest.of(pageNumber, pageSize, sort);
+        Pageable pageable = createPageable(pageNumber, pageSize, sortBy, sortOrder);
         var productPage = productRepository.findAll(pageable);
-
-        var productDtos = productPage.getContent().stream()
-                .map(productMapper::toDto)
-                .toList();
-
-        return new ProductResponseDto(
-                productDtos,
-                productPage.getNumber(),
-                productPage.getSize(),
-                productPage.getTotalElements(),
-                productPage.getTotalPages(),
-                productPage.isLast()
-        );
+        return toProductResponse(productPage);
     }
 
     public ProductResponseDto getAllProductsByCategoryId(
@@ -65,25 +52,9 @@ public class ProductService {
         CategoryEntity category = categoryRepository.findById(categoryId)
                 .orElseThrow(() -> new ResourceNotFoundException("Category", "categoryId", categoryId));
 
-        Sort sort = sortOrder.equalsIgnoreCase("asc")
-                ? Sort.by(sortBy).ascending()
-                : Sort.by(sortBy).descending();
-
-        var pageable = PageRequest.of(pageNumber, pageSize, sort);
-        var productPage = productRepository.findAllByCategoryOrderByPriceDesc(category, pageable);
-
-        var productDtos = productPage.getContent().stream()
-                .map(productMapper::toDto)
-                .toList();
-
-        return new ProductResponseDto(
-                productDtos,
-                productPage.getNumber(),
-                productPage.getSize(),
-                productPage.getTotalElements(),
-                productPage.getTotalPages(),
-                productPage.isLast()
-        );
+        Pageable pageable = createPageable(pageNumber, pageSize, sortBy, sortOrder);
+        var productPage = productRepository.findAllByCategory(category, pageable);
+        return toProductResponse(productPage);
     }
 
     public ProductResponseDto getAllProductsByKeyword(
@@ -91,19 +62,21 @@ public class ProductService {
             int pageNumber, int pageSize, String sortBy, String sortOrder
     ) {
 
+        Pageable pageable = createPageable(pageNumber, pageSize, sortBy, sortOrder);
+        var productPage = productRepository.findByProductNameLikeIgnoreCase('%' + keyword + '%', pageable);
+        return toProductResponse(productPage);
+    }
+
+    private Pageable createPageable(int pageNumber, int pageSize, String sortBy, String sortOrder) {
         Sort sort = sortOrder.equalsIgnoreCase("asc")
                 ? Sort.by(sortBy).ascending()
                 : Sort.by(sortBy).descending();
+        return PageRequest.of(pageNumber, pageSize, sort);
+    }
 
-        var pageable = PageRequest.of(pageNumber, pageSize, sort);
-        var productPage = productRepository.findByProductNameLikeIgnoreCase('%' + keyword + '%', pageable);
-
-        var productDtos = productPage.getContent().stream()
-                .map(productMapper::toDto)
-                .toList();
-
-        return new ProductResponseDto(
-                productDtos,
+    private ProductResponseDto toProductResponse(Page<ProductEntity> productPage) {
+        return productMapper.toResponseDto(
+                productPage.getContent(),
                 productPage.getNumber(),
                 productPage.getSize(),
                 productPage.getTotalElements(),
