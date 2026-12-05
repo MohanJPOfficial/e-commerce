@@ -1,10 +1,10 @@
-package com.ecommerce.project.service;
+package com.ecommerce.project.category.service;
 
-import com.ecommerce.project.exceptions.APIException;
-import com.ecommerce.project.exceptions.ResourceNotFoundException;
-import com.ecommerce.project.mapper.CategoryMapper;
-import com.ecommerce.project.model.*;
-import com.ecommerce.project.repositories.CategoryRepository;
+import com.ecommerce.project.category.model.*;
+import com.ecommerce.project.common.exceptions.APIException;
+import com.ecommerce.project.common.exceptions.ResourceNotFoundException;
+import com.ecommerce.project.category.mapper.CategoryMapper;
+import com.ecommerce.project.category.repository.CategoryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -12,8 +12,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor

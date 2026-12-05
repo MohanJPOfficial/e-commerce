@@ -1,4 +1,4 @@
-package com.ecommerce.project.model;
+package com.ecommerce.project.category.model;
 
 import java.util.List;
 

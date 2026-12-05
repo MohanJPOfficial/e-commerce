@@ -1,6 +1,6 @@
-package com.ecommerce.project.mapper;
+package com.ecommerce.project.category.mapper;
 
-import com.ecommerce.project.model.*;
+import com.ecommerce.project.category.model.*;
 import org.mapstruct.*;
 
 import java.util.List;

@@ -1,4 +1,4 @@
-package com.ecommerce.project.model;
+package com.ecommerce.project.common.model;
 
 public record ApiResponse(
         String message,

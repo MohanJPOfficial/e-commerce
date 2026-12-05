@@ -1,7 +1,7 @@
-package com.ecommerce.project.exceptions;
+package com.ecommerce.project.common.exceptions;
 
 
-import com.ecommerce.project.model.ApiResponse;
+import com.ecommerce.project.common.model.ApiResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;

@@ -1,6 +1,9 @@
-package com.ecommerce.project.service;
+package com.ecommerce.project.category.service;
 
-import com.ecommerce.project.model.*;
+import com.ecommerce.project.category.model.CategoryDto;
+import com.ecommerce.project.category.model.CategoryResponseDto;
+import com.ecommerce.project.category.model.CreateCategoryRequestDto;
+import com.ecommerce.project.category.model.UpdateCategoryRequestDto;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 

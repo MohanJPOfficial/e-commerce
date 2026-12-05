@@ -1,4 +1,4 @@
-package com.ecommerce.project.exceptions;
+package com.ecommerce.project.common.exceptions;
 
 public class ResourceNotFoundException extends RuntimeException {
     String resourceName;

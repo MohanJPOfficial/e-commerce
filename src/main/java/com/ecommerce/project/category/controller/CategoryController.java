@@ -1,8 +1,11 @@
-package com.ecommerce.project.controller;
+package com.ecommerce.project.category.controller;
 
+import com.ecommerce.project.category.model.CategoryDto;
+import com.ecommerce.project.category.model.CategoryResponseDto;
+import com.ecommerce.project.category.model.CreateCategoryRequestDto;
+import com.ecommerce.project.category.model.UpdateCategoryRequestDto;
 import com.ecommerce.project.config.AppConstants;
-import com.ecommerce.project.model.*;
-import com.ecommerce.project.service.CategoryService;
+import com.ecommerce.project.category.service.CategoryService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -11,8 +14,6 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api")

@@ -1,6 +1,6 @@
-package com.ecommerce.project.repositories;
+package com.ecommerce.project.category.repository;
 
-import com.ecommerce.project.model.CategoryEntity;
+import com.ecommerce.project.category.model.CategoryEntity;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
