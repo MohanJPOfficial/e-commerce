@@ -38,4 +38,10 @@ public class MyGlobalExceptionHandler {
         String message = e.getMessage();
         return new ResponseEntity<>(new ApiResponse(message, false), HttpStatus.BAD_REQUEST);
     }
+
+    @ExceptionHandler(RuntimeException.class)
+    public ResponseEntity<ApiResponse> myRuntimeException(RuntimeException e) {
+        String message = e.getMessage();
+        return new ResponseEntity<>(new ApiResponse(message, false), HttpStatus.INTERNAL_SERVER_ERROR);
+    }
 }

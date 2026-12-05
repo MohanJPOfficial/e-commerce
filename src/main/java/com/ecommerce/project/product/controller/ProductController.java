@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api")
@@ -36,6 +37,16 @@ public class ProductController {
         ProductDto savedProduct = productService.updateProduct(updateProductDto, productId);
 
         return ResponseEntity.status(HttpStatus.OK).body(savedProduct);
+    }
+
+    @PutMapping("/admin/products/{productId}/image")
+    public ResponseEntity<ProductDto> updateProductImage(
+            @PathVariable long productId,
+            @RequestParam("imageFile") MultipartFile imageFile
+    ) {
+        ProductDto updatedProduct = productService.updateProductImage(productId, imageFile);
+
+        return ResponseEntity.status(HttpStatus.OK).body(updatedProduct);
     }
 
     @DeleteMapping("/admin/products/{productId}")
